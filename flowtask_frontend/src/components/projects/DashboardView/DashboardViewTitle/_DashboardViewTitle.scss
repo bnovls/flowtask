@@ -1,0 +1,31 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+
+.title {
+    padding-bottom: 10rem;
+    @include m.tablet-2 { 
+        @include m.flex(row, space-between, center, 0);
+    }
+
+    &__heading {
+        font-size: 3rem;
+        font-weight: 400;
+        span {
+            color: v.$accent;
+            font-weight: 900;
+        }
+        @include m.tablet-2 { 
+            font-size: 4rem;
+        }
+    }
+    
+    &__date {
+        display: none;
+        @include m.tablet-2 { 
+            display: block;
+            font-weight: 300;
+            color: v.$accent;
+        }
+    }
+}
+

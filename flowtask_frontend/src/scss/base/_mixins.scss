@@ -1,0 +1,105 @@
+@use 'variables' as v;
+@use 'sass:color';
+
+// Media Queries
+@mixin mobile-sm {
+    @media(min-width: v.$mobile-sm) {
+        @content;
+    }
+}
+
+@mixin mobile-md {
+    @media(min-width: v.$mobile-md) {
+        @content;
+    }
+}
+
+@mixin mobile-lg {
+    @media(min-width: v.$mobile-lg) {
+        @content;
+    }
+}
+
+@mixin tablet-1 {
+    @media(min-width: v.$tablet-1) {
+        @content;
+    }
+}
+
+@mixin tablet-2 {
+    @media(min-width: v.$tablet-2) {
+        @content;
+    }
+}
+
+@mixin desktop-sm {
+    @media(min-width: v.$desktop-sm) {
+        @content;
+    }
+}
+
+@mixin desktop-md {
+    @media(min-width: v.$desktop-md) {
+        @content;
+    }
+}
+
+@mixin desktop-lg {
+    @media(min-width: v.$desktop-lg) {
+        @content;
+    }
+}
+
+@mixin desktop-xl {
+    @media(min-width: v.$desktop-xl) {
+        @content;
+    }
+}
+
+@mixin tv {
+    @media(min-width: v.$tv) {
+        @content;
+    }
+}
+
+// Grid
+@mixin grid($columns, $gap) {
+    display: grid;
+    gap: $gap;
+    grid-template-columns: repeat($columns, 1fr);
+}
+// Flex
+@mixin flex(
+  $direction: row,
+  $justify: flex-start,
+  $align: stretch,
+  $gap: 0,
+) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+// Btn
+@mixin primary-button($bg: v.$accent, $color: v.$text-secondary) {
+    width: 100%;
+    padding: 1.5rem 0;
+    border: none;
+    border-radius: .5rem;
+    background: $bg;
+    color: $color;
+    font-family: v.$mainFont;
+    font-weight: 700;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background .3s ease;
+
+    &:hover {
+        background: color.scale($bg, $lightness: -10%);
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+}

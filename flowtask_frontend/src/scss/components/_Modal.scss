@@ -1,0 +1,124 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+.modal {
+  position: relative;
+  z-index: 50;
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+
+    &[data-state='open'],
+    &[data-state='closed'] {
+      animation: modal-fade 300ms ease-out forwards;
+    }
+  }
+
+  &__wrapper {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+  }
+
+  &__container {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  &__panel {
+    width: 100%;
+    max-width: 90rem;
+    max-height: 80vh; /* nunca crece más que 80% de la pantalla */
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: v.$accent transparent;
+    background-color: v.$bg-secondary;
+    border-radius: .5rem;
+    padding: 4rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+
+    will-change: opacity, transform;
+
+    &[data-state='open'],
+    &[data-state='closed'] {
+      animation: modal-scale 300ms ease-out forwards;
+    }
+  }
+
+ 
+  &__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    cursor: pointer;
+    padding: .5rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: background-color .3s;
+    &:hover {
+      background-color: v.$bg-primary;
+    }
+    svg {
+      width: 2.5rem;
+      height: auto;
+    }
+  }
+
+ 
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+  }
+
+  &__subtitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #d0d0d0;
+  }
+
+  &__accent {
+    color: v.$accent;
+  }
+
+  &__form {
+    margin-top: 1rem;
+    padding: .3rem 0;
+  }
+
+  &__submit {
+    margin-top: 3rem;
+    @include m.primary-button;
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

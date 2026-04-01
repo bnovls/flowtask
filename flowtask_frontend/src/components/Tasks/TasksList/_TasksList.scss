@@ -1,0 +1,59 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+
+.task-board {
+
+  &__groups {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: .5rem;
+  }
+
+  &__column {
+    width: 30rem;
+    min-width: 30rem;
+    max-width: 30rem;
+    flex-shrink: 0;
+    @include m.desktop-md {
+      min-width: 0;
+      width: 20%;
+    }
+  }
+
+  &__status {
+    margin-bottom: 1rem;
+    border-radius: .5rem;
+    background-color: v.$bg-secondary;
+    text-align: center;
+    padding: 1rem;
+    font-weight: 700;
+  }
+
+  &__status-indicator {
+    display: block;
+    width: 100%;
+    height: .8rem;
+    background-color: v.$accent;
+  }
+  &__text {
+    border: 1px dashed v.$accent;
+    text-align: center;
+    font-size: 1.2rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  &__empty {
+    text-align: center;
+    padding-top: 1rem;
+    font-size: 1.2rem;
+  }
+  
+}
+

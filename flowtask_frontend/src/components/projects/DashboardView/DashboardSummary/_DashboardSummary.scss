@@ -1,0 +1,42 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+@use "sass:color";
+
+.summary {
+    &__flex {
+        @include m.flex(row, center, center, 1rem);
+        @include m.tablet-1 { 
+            gap: 5rem;
+        }
+    }
+    &__col {
+        text-align: center;
+        @include m.flex(column, center, center, .5rem);
+        font-weight: 900;
+        p {
+            font-size: .9rem;
+            @include m.tablet-1 { 
+                font-size: 1.4rem;
+            }
+        }
+        span {
+            font-size: 2rem;
+            color: v.$accent;
+            @include m.tablet-1 { 
+                font-size: 3rem;
+            }
+        }
+        @include m.tablet-2 { 
+            background-color: v.$bg-secondary;
+            padding: 1rem 2rem;
+            border-radius: .5rem;
+            transition: background .3s ease;
+            &:hover {
+                background: color.scale(v.$bg-secondary, $lightness: -10%);
+            }
+            &:nth-child(2) {
+                transform: scale(1.3);
+            }
+        }
+    }
+}

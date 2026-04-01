@@ -1,0 +1,160 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+
+.projects {
+    &__flex {
+        @include m.flex(column, flex-start, stretch, 2rem);
+        margin-bottom: 2rem;
+        @include m.tablet-2 { 
+            flex-direction: row;
+            gap: 0;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+    &__title {
+        margin-bottom: 0;
+    }
+    &__search-state {
+        @include m.flex(column, flex-start, flex-start, .5rem);
+        @include m.tablet-1 { 
+            flex-direction: row;
+            align-items: center;
+        }
+    }
+    &__search {
+        height: 3.5rem;
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+        background-color: v.$bg-secondary;
+        padding: .5rem .5rem .5rem 1.5rem;
+        border-radius: .5rem;
+        @include m.tablet-1 { 
+            height: 5rem;
+            gap: 1rem;
+        }
+    }
+    &__search-input {
+        background-color: transparent;
+        border: none;
+        color: v.$accent;   
+        font-family: v.$mainFont;
+        font-size: 1rem;
+        &::placeholder {
+            color: v.$accent;
+        }
+        @include m.mobile-md { 
+            font-size: 1.3rem;
+        }
+    }
+    &__icon-search {
+        width: v.$icon-small;
+        height: auto;
+        color: v.$accent;
+        @include m.tablet-1 { 
+            width: v.$icon-large;
+        }
+    }
+    &__icon-search--delete {
+        color: v.$danger;
+    }
+    &__state {
+        background-color: transparent;
+        border: none;
+        color: v.$accent;
+        option {
+            color: black;
+        }
+    }
+    
+    &__project {
+        @include m.flex(column, flex-start, stretch, .1rem);
+    }
+}
+
+.project {
+    background-color: v.$bg-secondary;
+    border-radius: .5rem;
+    padding: 1.5rem;
+    @include m.flex(row, space-between, center, 0);
+    &__items {
+        @include m.flex(column, flex-start, stretch, 2rem);
+        @include m.tablet-2 { 
+            width: 50%;
+            @include m.flex(row, space-between, stretch, 0);
+        }
+    }
+    &__rank-state {
+        @include m.flex(row, flex-start, stretch, 1rem);
+        margin-bottom: 1rem;
+    }
+    &__rank,
+    &__state {
+        padding: .3rem .5rem;
+        border-radius: .5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        @include m.tablet-2 { 
+            font-size: 1.6rem;
+        }
+    }
+    &__rank {
+        background-color: #ff6f4350;
+        border: .2rem solid #FF7043;
+        color: #FF7043;
+    }
+    &__state {
+        background-color: #383bff51;
+        border: .2rem solid #383CFF;
+        color: #383CFF; 
+    }
+    &__title {
+        font-size: 1.2rem;
+        @include m.tablet-1 { 
+            font-size: 2rem;
+        }
+    }
+    &__info-list {
+        @include m.flex(column, flex-start, stretch, .5rem);
+    }
+    &__info-text {
+        font-size: .9rem;
+        font-weight: 300;
+        @include m.tablet-1 { 
+            font-size: 1.6rem;
+        }
+    }
+    &__percentage {
+        @include m.flex(row, flex-start, center, .5rem);
+        span {
+            color: v.$accent;
+            font-size: 1rem;
+            font-weight: 900;
+        }
+    }
+    &__percentage-bar {
+        width: 10rem;
+        height: 1rem;
+        background-color: v.$bg-primary;
+        border-radius: .5rem;
+        position: relative;
+        overflow: hidden;
+        div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5rem;
+            height: 1rem;
+            background-color: v.$accent;
+        }
+    }
+}
+
+.projects-empty {
+    text-align: center;
+    &__link {
+        color: v.$accent;
+        font-weight: 900;
+    }
+}

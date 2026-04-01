@@ -1,0 +1,54 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+
+.card {
+    padding: 1rem;
+    background-color: v.$bg-secondary;
+    border-radius: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &:hover {
+        outline: 2px solid v.$accent;
+    }
+
+    &__priority {
+        font-size: 1.2rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    &__title {
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+    }
+
+    &__description {
+        font-size: 1rem;
+        max-width: 10rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__actions {
+        color: v.$accent;
+        cursor: pointer;
+    }
+}
+
+.menu-trigger {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: .25rem;
+  border-radius: .4rem;
+
+  &:hover {
+    background-color: rgba(255,255,255,.08);
+  }
+}

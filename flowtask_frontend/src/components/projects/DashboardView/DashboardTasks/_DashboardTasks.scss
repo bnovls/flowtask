@@ -1,0 +1,72 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+@use "sass:color";
+
+.tasks {
+    &__list {
+        @include m.flex(column, flex-start, stretch, .1rem);
+    }
+    &__item {
+        background-color: v.$bg-secondary;
+        border-radius: .5rem;
+        padding: 1.5rem;
+        @include m.flex(row, space-between, center, 0);
+        transition: background-color .3s ease;
+        &:hover {
+            background: color.scale(v.$bg-secondary, $lightness: -10%);
+        }
+    }
+}
+
+.task {
+    @include m.flex(column, flex-start, stretch, 1rem);
+    @include m.tablet-2 {
+        @include m.flex(row, flex-start, center, 5rem);
+    }
+    &__title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: .5rem;
+        @include m.tablet-1 { 
+            font-size: 2rem;
+        }
+    }
+    &__info-list {
+        margin-bottom: .5rem;
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+    &__info-text {
+        font-weight: 300;
+        font-size: .9rem;
+        @include m.tablet-1 { 
+            font-size: 1.6rem;
+        }
+        span {
+            color: #3B82F6;
+        }
+    }
+    &__status {
+        order: 0;
+        text-align: center;
+        font-size: 1rem;
+        padding: .5rem;
+        border: .2rem solid gray;
+        background-color: #80808051;
+        border-radius: .5rem;
+        color: gray;
+        width: 10rem;
+        @include m.tablet-1 { 
+            padding: .5rem 0;
+            font-size: 1.6rem;
+        }
+    }
+    &__options-btn {
+        svg {
+            color: v.$accent;
+            width: 3rem;
+            height: auto;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+@use "sass:color";
+
+.header {
+    background-color: v.$bg-secondary;
+    padding: 1rem;
+    @include m.flex(row, space-between, center, 0);
+    grid-column: 1 / 3;
+    @include m.tablet-1 { 
+        padding: 2rem;
+    }
+    
+    &__logo {
+        font-weight: 900;
+        @include m.mobile-sm { 
+            font-size: 4rem;
+        }
+        @include m.tablet-1 { 
+            font-size: 6rem;
+        }
+    }
+
+    &__btn {
+        font-size: 1rem;
+        @include m.flex(row, flex-start, center, .5rem);
+        background-color: v.$bg-primary;
+        padding: 1rem;
+        border-radius: .5rem;
+        color: v.$accent;
+        transition: background-color .3s;
+        &:hover {
+            background: color.scale(v.$bg-primary, $lightness: -10%);
+        }
+        svg {
+            width: 1.5rem;
+            height: auto;
+            color: v.$accent;
+            @include m.tablet-1 { 
+                width: 2rem;
+            }
+        }
+        @include m.mobile-sm { 
+            font-size: 1.3rem;
+        }
+        @include m.tablet-1 { 
+            font-size: 1.6rem;
+        }
+    }  
+}

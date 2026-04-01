@@ -1,0 +1,55 @@
+@use '../base/variables' as v;
+
+.menu {
+  background-color: v.$bg-popover;
+  border-radius: .5rem;
+  padding: .25rem;
+  min-width: 14rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+  overflow: hidden;
+
+  &-trigger {
+    cursor: pointer;
+    color: v.$accent;
+    display: grid;
+    place-items: center;
+    padding: .5rem;
+    border-radius: 50%;
+    transition: background-color .3s;
+    &:hover {
+      background-color: v.$bg-primary;
+    }
+  }
+
+  &__item {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+
+    padding: .6rem .75rem;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: v.$text-primary;
+
+    border-radius: .35rem;
+    transition: background-color .15s ease;
+
+    &:hover,
+    &[data-highlighted] {
+      background-color: rgba(255, 255, 255, .08);
+    }
+
+    &--danger {
+      color: v.$danger;
+
+      &:hover,
+      &[data-highlighted] {
+        background-color: rgba(239, 68, 68, .15);
+      }
+    }
+  }
+}

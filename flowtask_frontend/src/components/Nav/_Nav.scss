@@ -1,0 +1,75 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+
+.nav {
+    grid-row: 2 / 3;
+    @include m.flex(column, flex-start, stretch, 3rem);
+    padding: 1rem;
+    background-color: v.$bg-secondary;
+    @include m.tablet-1 { 
+        padding: 2rem;
+    }
+    &__menu {  
+        display: block;
+        svg {
+            color: v.$accent;
+            width: v.$icon-large;
+            height: auto;
+        }
+    }
+
+    &__link {
+        @include m.flex(row, flex-start, center, .5rem);
+        position: relative;
+        @include m.tablet-1 {
+             &::before {
+                content: none;
+            }
+        }
+    }
+
+    &__menu,
+    &__link {
+        padding: .5rem .2rem;
+        border-radius: .5rem;
+        transition: background-color .3s;
+        &:hover {
+            background-color: v.$bg-primary;
+        }
+    }
+
+    &__icon {
+        svg {
+            color: v.$accent;
+            width: 1.5rem;
+            height: auto;
+        }
+    }
+}
+
+
+.is-closed {
+    align-items: center;
+    .nav__link {
+        &::before {
+            content: attr(data-tooltip);
+            font-weight: 500;
+            position: absolute;
+            left: 110%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.2s;
+            background-color: #0d0d0d;
+            padding: 1rem;
+            border-radius: .5rem;
+            white-space: nowrap;
+            z-index: 999;
+        }
+        &:hover::before {
+            opacity: 1;
+        }
+    }
+}
+

@@ -1,0 +1,72 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+html {
+    font-size: 62.5%;
+}
+
+*, *:before, *:after {
+    margin: 0;
+    padding: 0;box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: v.$bg-primary;
+    color: v.$text-primary;
+    font-family: v.$mainFont;
+    font-size: 1.6rem;
+}
+
+[class$="container"] {
+    max-width: 60rem;
+    width: 95%;
+    margin: 0 auto;
+    @include m.tablet-1 { 
+        max-width: 170rem;
+    }
+}
+
+[class*="spacing"] {
+    padding: 5rem 0;
+    
+    @include m.tablet-1 { 
+        padding: 10rem 0;
+    }
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: v.$text-primary;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    all: unset;
+    cursor: pointer; 
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    border-color: v.$accent;
+    outline: none;
+}
+
+textarea {
+    font-family: v.$text-primary;
+}
+
+.task-form__icon,
+.card__icon {
+    width: v.$icon-small;
+    height: auto;
+}

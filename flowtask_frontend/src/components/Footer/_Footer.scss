@@ -1,0 +1,9 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+
+.footer {
+    grid-column: 1 / 3;
+    padding: 1rem 0;
+    background-color: v.$bg-secondary;
+    text-align: center;
+}

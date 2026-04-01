@@ -1,0 +1,50 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+@use "sass:color";
+
+
+.items {
+        position: relative;
+        background-color: v.$bg-secondary;
+        padding: 2rem;
+        border-radius: .5rem;
+        @include m.tablet-1 {
+            padding: 2rem 5rem;
+            @include m.flex(row, center, center, 1rem);
+        }
+    
+    &__col:last-child {
+        display: none;
+        @include m.tablet-2 { 
+            display: block;
+        }
+    }
+    &__col {
+        flex: 1;
+        @include m.flex(column, center, center, 2rem);
+    }
+    &__field {
+        width: 100%;
+        margin-bottom: 2rem;
+        @include m.flex(column, flex-start, stretch, 1.5rem);
+        label {
+            font-size: 1.6rem;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            font-family: v.$mainFont;
+            padding: 1rem;
+            background-color: transparent;
+            border: .1rem solid v.$text-primary;
+            border-radius: .5rem;
+            color: v.$text-primary;
+            &:focus {
+                border-color: v.$accent;
+            }
+        }
+    }
+    &__btn {
+        @include m.primary-button;
+    }
+}

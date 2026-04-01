@@ -1,0 +1,10 @@
+@use '@/scss/base/variables' as v;
+@use '@/scss/base/mixins' as m;
+
+.error {
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: #9e1515;
+}

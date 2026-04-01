@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+// Font
+$mainFont: "inter", sans-serif;
+
+// Break points
+$mobile-sm: 400px;
+$mobile-md: 480px;
+$mobile-lg: 665px;
+$tablet-1: 768px;
+$tablet-2: 992px;
+$desktop-sm: 1024px;
+$desktop-md: 1280px;
+$desktop-lg: 1440px;
+$desktop-xl: 1600px;
+$tv: 2500px;
+
+// Icons
+$icon-small: 1.5rem;
+$icon-medium: 1.5rem;
+$icon-large: 2.5rem;
+
+// Colors
+$bg-primary:   #121212;
+$bg-secondary: #1E1E1E;
+$bg-popover:   #181818;
+
+$text-primary: #FFFFFF;
+$text-secondary: #191919;
+
+$accent: #4FC3F7;
+$danger: #F87171;
+
