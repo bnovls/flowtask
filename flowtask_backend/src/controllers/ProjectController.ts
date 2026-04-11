@@ -15,8 +15,35 @@ export class ProjectController {
 
     static getAllProjects = async (req: Request, res: Response) => {
         try {
-            const projects = await Project.find({});
-            res.json(projects);
+            const projects = await Project.find({}).populate("tasks");
+            const projectsWithProgress = projects.map(project => {
+                const totalTasks = project.tasks.length;
+                console.log(totalTasks)
+                const completedTasks = project.tasks.filter((task: any) => task.status === 'completed').length;
+
+                const progress = totalTasks === 0
+                    ? 0
+                    : Math.round((completedTasks / totalTasks) * 100);
+
+                    let status: 'pending' | 'inProgress' | 'completed';
+
+                    if(progress === 0) {
+                        status = 'pending';
+                    } else if(progress === 100) {
+                        status = 'completed';
+                    } else {
+                        status = 'inProgress';
+                    }
+
+                    return {
+                        ...project.toObject(),
+                        totalTasks,
+                        completedTasks,
+                        progress,
+                        status
+                    };
+            });
+            return  res.json(projectsWithProgress);
         } catch (error) {
             res.status(500).json({error: 'Hubo un error'});
         };

@@ -11,14 +11,15 @@ export const taskSchema = z.object({
     project: z.string(),
     status: taskStatusSchema,
     priority: taskPrioritySchema,
-    updatedAt: z.date() 
+    updatedAt: z.date()
 });
 
 export type Task = z.infer<typeof taskSchema>;
 export type TaskPriority = z.infer<typeof taskPrioritySchema>;
-export type TaskFormData = Pick<Task, 'name' | 'description' | 'updatedAt'> & { priority?: TaskPriority}; 
+export type TaskFormData = Pick<Task, 'name' | 'description' | 'updatedAt'> & { priority?: TaskPriority };
 
 /* Projects */
+export const projectStatus = z.enum(["pending", "inProgress", "completed"]);
 export const projectSchema = z.object({
     _id: z.string(),
     projectName: z.string(),
@@ -26,6 +27,10 @@ export const projectSchema = z.object({
     description: z.string(),
     startDate: z.string(),
     endDate: z.string(),
+    totalTasks: z.number(),
+    completedTasks: z.number(),
+    progress: z.number(),
+    status: projectStatus
 });
 
 export const dashboardProjectSchema = z.array(
@@ -33,9 +38,13 @@ export const dashboardProjectSchema = z.array(
         _id: true,
         projectName: true,
         clientName: true,
-        description: true
+        description: true,
+        totalTasks: true,
+        completedTasks: true,
+        progress: true,
+        status: true
     })
 );
-
+export type ProjectStatus = z.infer<typeof projectStatus>;
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectFormData = Pick<Project, 'clientName' | 'projectName' | 'description' | 'startDate' | 'endDate'>; 

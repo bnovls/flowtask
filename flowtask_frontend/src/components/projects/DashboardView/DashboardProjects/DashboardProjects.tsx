@@ -4,13 +4,16 @@ import { RiSearch2Fill, RiDeleteBinFill } from "react-icons/ri";
 import { useRef, useState } from "react";
 import { Link } from 'react-router-dom';
 import { OptionsMenu } from './OptionsMenu/OptionsMenu';
+import { statusProjectsConfig } from '@/config/statusProjectsConfig';
 import './_DashboardProjects.scss';
 
 export const DashboardProjects = () => {
-    const [query, setQuery] = useState("");
+    const [projectName, setProjectName] = useState("");
+    const [status, setStatus] = useState("");
+    console.log(status)
     const searchRef = useRef<HTMLInputElement>(null);
 
-     const handleClick = () => {
+    const handleClick = () => {
         searchRef.current?.focus();
     };
 
@@ -21,9 +24,22 @@ export const DashboardProjects = () => {
 
     if (isLoading) return 'Cargando...';
 
-    const searchResults = data?.filter(project => project.projectName.toLowerCase().startsWith(query));
+    const filteredProjects = data?.filter(project => {
+        const matchesProjectName = projectName
+            ? project.projectName.toLowerCase().startsWith(projectName.toLowerCase())
+            : true;
 
-   
+        const matchesStatus = status
+            ? project.status === status
+            : true;
+
+        return matchesProjectName && matchesStatus;
+    });
+
+    console.log(filteredProjects)
+
+
+    console.log("API URL:", import.meta.env.VITE_API_URL);
 
     if (data) return (
         <section className="projects spacing">
@@ -31,9 +47,9 @@ export const DashboardProjects = () => {
                 <h2 className="projects__title">Mis Proyectos</h2>
                 <div className="projects__search-state">
                     <div className="projects__search" onClick={handleClick}>
-                        {query ? (
-                            <button 
-                                onClick={() => setQuery('')}
+                        {projectName ? (
+                            <button
+                                onClick={() => setProjectName('')}
                                 aria-label='Clear search'
                             >
                                 <RiDeleteBinFill className="projects__icon-search projects__icon-search--delete" />
@@ -44,30 +60,37 @@ export const DashboardProjects = () => {
                         <input
                             className="projects__search-input"
                             ref={searchRef}
-                            value={query}
+                            value={projectName}
                             type="text"
                             placeholder="Buscar Proyecto"
-                            onChange={(e) => setQuery(e.target.value)}
+                            onChange={(e) => setProjectName(e.target.value)}
                         />
                     </div>
-                    <select className="projects__state">
-                        <option defaultValue="Status" value="">Status</option>
-                        <option value="pendiente">Pendiente</option>
-                        <option value="progreso">En Progreso</option>
-                        <option value="completado">Completado</option>
+                    <select className="projects__state" onChange={(e) => setStatus(e.target.value)}>
+                        <option value="">Todos</option>
+                        <option value="pending">Pendiente</option>
+                        <option value="inProgress">En Progreso</option>
+                        <option value="completed">Completado</option>
                     </select>
                 </div>
             </div>
             <div className="projects__project">
                 {data.length ? (
-                    searchResults && searchResults.length ? (
-                        searchResults.map(project => (
+                    filteredProjects && filteredProjects.length ? (
+                        filteredProjects.map(project => (
                             <div key={project._id} className="project">
                                 <div className="project__items">
                                     <div className="project__details">
                                         <div className="project__rank-state">
                                             <p className="project__rank">Manager</p>
-                                            <p className="project__state">En Progreso</p>
+                                            <p
+                                                className="project__state"
+                                                style={{
+                                                    background: statusProjectsConfig[project.status].colorSecondary,
+                                                    color: statusProjectsConfig[project.status].colorPrimary,
+                                                    border: `1px solid ${statusProjectsConfig[project.status].colorPrimary}`
+                                                }}
+                                            >{statusProjectsConfig[project.status].label}</p>
                                         </div>
                                         <Link to={`/projects/${project._id}`}>
                                             <h3 className="project__title">{project.projectName}</h3>
@@ -86,9 +109,9 @@ export const DashboardProjects = () => {
                                     </div>
                                     <div className="project__percentage">
                                         <div className="project__percentage-bar">
-                                            <div></div>
+                                            <div style={{ width: `${project.progress}%` }}></div>
                                         </div>
-                                        <span>50%</span>
+                                        <span>{project.progress}%</span>
                                     </div>
                                 </div>
                                 <OptionsMenu
@@ -98,7 +121,7 @@ export const DashboardProjects = () => {
                         ))
                     ) : (
                         <p className="projects-empty">
-                            No hay proyectos con ese nombre {''}
+                            No se encontraron resultados {''}
                             <Link
                                 to="/projects/create"
                                 className="projects-empty__link"

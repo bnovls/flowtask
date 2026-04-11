@@ -104,11 +104,6 @@
         border: .2rem solid #FF7043;
         color: #FF7043;
     }
-    &__state {
-        background-color: #383bff51;
-        border: .2rem solid #383CFF;
-        color: #383CFF; 
-    }
     &__title {
         font-size: 1.2rem;
         @include m.tablet-1 { 
@@ -144,7 +139,6 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 5rem;
             height: 1rem;
             background-color: v.$accent;
         }
